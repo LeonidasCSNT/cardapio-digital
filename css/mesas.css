@@ -1,0 +1,48 @@
+/* Página dos QR Codes. Usa as cores e os botões de style.css. */
+
+.painel { padding-block: 2rem 2.5rem; background: var(--cobalto); color: var(--louca); }
+.painel :focus-visible { outline-color: var(--louca); }
+.painel h1 { margin-block: 1.25rem 0.75rem; font-size: clamp(2.4rem, 7vw, 4rem); }
+.painel p { max-width: 60ch; }
+
+#opcoes { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 1.25rem; margin-top: 2rem; }
+#opcoes label { display: grid; gap: 0.35rem; font-weight: 700; }
+#opcoes .endereco { flex: 1 1 20rem; }
+#opcoes input {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--louca);
+  border-radius: 0.4rem;
+  background: var(--louca);
+  color: var(--noite);
+  font-weight: 400;
+}
+#quantas { max-width: 8rem; }
+#opcoes input[aria-invalid="true"] { border-color: var(--chope); box-shadow: 0 0 0 3px var(--chope); }
+.erro { color: var(--chope); font-weight: 700; }
+.erro:not(:empty), .nota { margin-top: 1rem; }
+
+.placas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 2.5rem 2rem;
+  padding-top: 2rem;
+}
+.placa-mesa {
+  padding: 1.75rem;
+  background: url("../img/azulejo.svg") center / 3.5rem;
+  border: 3px solid var(--cobalto);
+}
+.placa-miolo { padding: 1.25rem 1rem; background: var(--louca); text-align: center; }
+.placa-mesa h2 { color: var(--cobalto); font-size: 2.5rem; }
+.placa-mesa svg { display: block; width: 100%; max-width: 15rem; margin: 0.25rem auto; }
+.placa-mesa p { font-weight: 700; line-height: 1.35; }
+.testar { display: inline-block; margin-top: 0.6rem; padding-block: 0.25rem; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  .painel, .testar { display: none; }
+  main { width: 100%; min-height: 0; padding: 0; }
+  .placas { grid-template-columns: repeat(2, 1fr); gap: 8mm; padding: 0; }
+  .placa-mesa { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

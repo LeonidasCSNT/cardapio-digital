@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardápio do Boteco Meia-Parede</title>
+  <meta name="description" content="Cardápio digital com busca, pedido com total e QR Code por mesa. Restaurante fictício, projeto de portfólio.">
+  <meta name="theme-color" content="#1f45a8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&family=Shrikhand&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/dados.js" defer></script>
+  <script src="js/pedido.js" defer></script>
+  <script src="js/cardapio.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#cardapio">Pular para o cardápio</a>
+
+  <header class="parede">
+    <div class="largura">
+      <div class="placa">
+        <h1>Boteco <span>Meia-Parede</span></h1>
+        <p>Monte o pedido no celular e mostre ao garçom.</p>
+      </div>
+      <p class="mesa" id="mesa" hidden></p>
+    </div>
+  </header>
+
+  <div class="faixa">
+    <div class="largura faixa-grade">
+      <nav aria-label="Categorias">
+        <ul id="categorias"></ul>
+      </nav>
+      <label class="busca">
+        <span class="oculto">Buscar no cardápio</span>
+        <input type="search" id="busca" placeholder="Buscar no cardápio" autocomplete="off">
+      </label>
+    </div>
+  </div>
+
+  <main class="largura" id="cardapio" tabindex="-1">
+    <noscript><p class="aviso">O cardápio precisa de JavaScript para aparecer.</p></noscript>
+    <div id="lista"></div>
+    <div class="aviso" id="sem-resultado" hidden>
+      <p>Nada no cardápio com essa busca.</p>
+      <button type="button" class="botao" id="limpar-busca">Ver o cardápio todo</button>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="largura">
+      <p>Restaurante fictício. Projeto de portfólio de <a href="https://leonidascsnt.github.io">Leônidas Coutinho</a>.</p>
+      <p><a href="mesas.html">Criar os QR Codes das mesas</a></p>
+    </div>
+  </footer>
+
+  <div class="barra" id="barra" hidden>
+    <button type="button" class="botao" id="abrir-pedido">
+      <span>Ver pedido</span> <span id="barra-resumo"></span>
+    </button>
+  </div>
+
+  <p class="oculto" id="aviso-leitor" role="status"></p>
+
+  <dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+    <div class="pedido-topo">
+      <h2 id="pedido-titulo" tabindex="-1">Seu pedido</h2>
+      <button type="button" class="fechar" id="fechar-pedido" aria-label="Fechar">×</button>
+    </div>
+    <p class="pedido-mesa" id="pedido-mesa"></p>
+    <ul class="linhas" id="linhas"></ul>
+    <p class="total"><span>Total</span> <strong id="total"></strong></p>
+    <div class="acoes" id="acoes-editar">
+      <button type="button" class="botao" id="mostrar">Mostrar ao garçom</button>
+    </div>
+    <div class="acoes" id="acoes-garcom" hidden>
+      <button type="button" class="botao" id="anotado">Garçom anotou, limpar pedido</button>
+      <button type="button" class="botao claro" id="voltar">Voltar e mudar</button>
+    </div>
+  </dialog>
+</body>
+</html>

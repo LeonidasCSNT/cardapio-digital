@@ -1,0 +1,9 @@
+{
+  "name": "cardapio-digital",
+  "version": "1.0.0",
+  "description": "Cardapio digital com QR Code por mesa",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Codes das mesas, Boteco Meia-Parede</title>
+  <meta name="description" content="Gera e imprime uma placa com QR Code para cada mesa do restaurante.">
+  <meta name="theme-color" content="#1f45a8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&family=Shrikhand&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mesas.css">
+  <script src="js/dados.js" defer></script>
+  <script src="js/pedido.js" defer></script>
+  <script src="js/qrcode.js" defer></script>
+  <script src="js/mesas.js" defer></script>
+</head>
+<body>
+  <header class="painel">
+    <div class="largura">
+      <p><a href="index.html">Voltar ao cardápio</a></p>
+      <h1>QR Codes das mesas</h1>
+      <p>Imprima, recorte e deixe uma placa em cada mesa. O cardápio abre já com o número dela.</p>
+
+      <form id="opcoes" novalidate>
+        <label>Quantas mesas
+          <input type="number" id="quantas" min="1" max="60" value="6" inputmode="numeric" aria-describedby="erro">
+        </label>
+        <label class="endereco">Endereço do cardápio
+          <input type="url" id="endereco" aria-describedby="erro nota" autocomplete="off" spellcheck="false">
+        </label>
+        <button type="submit" class="botao" id="imprimir">Imprimir placas</button>
+      </form>
+      <p class="erro" id="erro" role="alert"></p>
+      <p class="nota" id="nota" hidden>Você abriu esta página no computador. Os QR Codes só funcionam no celular depois que o cardápio estiver publicado no endereço acima.</p>
+    </div>
+  </header>
+
+  <main class="largura">
+    <noscript><p class="aviso">Esta página precisa de JavaScript para criar os QR Codes.</p></noscript>
+    <ul class="placas" id="placas"></ul>
+  </main>
+</body>
+</html>
